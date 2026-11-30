@@ -7,7 +7,7 @@ Companion code for **[Building Your First AI Agent and MCP Server from First Pri
 ```text
 .
 ├── notes_server.py      # Local MCP server (v2.x) exposing list_notes, read_note, and write_note over stdio
-├── first_agent.py       # PydanticAI ReAct agent with AgentDeps, ModelRetry guardrails, self_evaluate, and evaluate_run
+├── agent.py             # PydanticAI ReAct agent with AgentDeps, ModelRetry guardrails, self_evaluate, and evaluate_run
 ├── notes/               # Local directory created at runtime for saved .txt notes
 ├── .env.example         # Environment variable template for Google AI Studio API keys
 └── README.md
@@ -19,7 +19,7 @@ Companion code for **[Building Your First AI Agent and MCP Server from First Pri
 * **Typed Dependency Injection (`AgentDeps`):** Injects runtime configuration (`notes_dir`, `allowed_extensions`) and mutable audit state (`audit_log`, `last_written_file`) via `RunContext[AgentDeps]`.
 * **Code-Enforced Guardrails (`ModelRetry`):** Validates file extensions in Python (`save_validated_note`) rather than relying on system prompt instructions, returning structured retry feedback when policy is violated.
 * **In-Loop Reflection & Offline Grading:** Pairs an in-loop `self_evaluate` tool with a post-run `evaluate_run` harness that verifies trace steps, audit logs, and disk invariants across valid outcomes.
-* **Wire-Level Observability (`format_trace`):** Prints every `ModelRequest` and `ModelResponse` turn with timestamps, tool arguments/returns, and token counts, plus model fallback across free-tier Gemini endpoints.
+* **Wire-Level Observability (`format_trace`):** Prints every `ModelRequest` and `ModelResponse` turn with timestamps, tool arguments/returns, and token counts, plus model fallback across free-tier Gemini endpoints.  
 
 ## Quickstart
 
@@ -53,10 +53,10 @@ set GEMINI_API_KEY=your_gemini_api_key
 ### 4. Run the Agent
 
 ```bash
-python first_agent.py
+python agent.py
 ```
 
-`first_agent.py` automatically spawns `notes_server.py` as a subprocess via `MCPToolset`, runs the ReAct loop, prints the validated `BriefOutput` JSON, outputs the step-by-step execution trace, and prints the `EvalReport`.
+`agent.py` automatically spawns `notes_server.py` as a subprocess via `MCPToolset`, runs the ReAct loop, prints the validated `BriefOutput` JSON, outputs the step-by-step execution trace, and prints the `EvalReport`.
 
 ## Free-Tier Model Notes & Rate Limits
 
