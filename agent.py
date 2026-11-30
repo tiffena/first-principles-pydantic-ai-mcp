@@ -1,7 +1,3 @@
-# * **Hard policy guardrail + `ModelRetry`:** `save_validated_note` checks `ctx.deps.allowed_extensions` before delegating `write_note` to `notes_mcp`.
-# * **Agent self-evaluation:** `self_evaluate` checks `ctx.deps.last_written_file` against the candidate outcome (`saved_file` or `"none"`) before calling `final_result`.
-# * **Outcome-aware evaluation (`evaluate_run`):** Passes whether the model pivoted to an allowed `.txt` file (`today_focus.txt`) or respected the policy rejection and stopped cleanly (`"none"`), while still verifying trace and disk invariants.
-
 import asyncio
 import json
 import os
